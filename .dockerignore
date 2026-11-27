@@ -1,0 +1,10 @@
+.git
+.github
+.gitignore
+.env
+src
+pom.xml
+*.md
+target/*
+!target/swd-web-app-*.jar
+target/original-*.jar

@@ -19,3 +19,6 @@ mvn clean test
 ```
 
 See [CICD.md](CICD.md) for the automated build and artifact workflow.
+
+## Containerization
+See [Docker.md](Docker.md) for container architecture, security hardening, and Docker Hub CI/CD details.
