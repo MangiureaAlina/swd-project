@@ -13,10 +13,13 @@
 - **Health-Gated Startup:** Configures `pg_isready` on `db` and a TCP socket check (`/dev/tcp/localhost/8080`) on `web`, gating `web` startup on `db` `service_healthy`.
 - **Fault Recovery & Secrets:** Applies `restart: on-failure` to both services and injects credentials from `.env` (git-ignored, templated via `.env.example`).
 
-## 3. Automated CI/CD Integration (`.github/workflows/docker-build.yml`)
-- **Pipeline Chaining (`workflow_run`):** Triggers only after `Java CI` completes with `success` on `main`, preventing broken or untested builds from being published.
-- **Multi-Platform & Caching:** Uses Docker Buildx with GitHub Actions cache (`type=gha`) to build and push multi-architecture images (`linux/amd64,linux/arm64`).
-- **Secure Registry Auth:** Authenticates to Docker Hub via `docker/login-action` using repository secrets (`DOCKER_USERNAME` and a scoped Personal Access Token in `DOCKER_PASSWORD`).
+## 3. Reference Workflow Audit & CI/CD Integration (`.github/workflows/docker-build.yml`)
+Following the audit of the reference `SorrentoMarina` workflow, five delivery patterns were integrated into `.github/workflows/docker-build.yml`:
+- **Trigger Mechanism (`workflow_run`):** Listens for `Java CI` completion on `main` and gates execution on `conclusion == 'success'` so broken builds are never published.
+- **Secrets Management:** Authenticates to Docker Hub via `docker/login-action` using repository secrets (`DOCKER_USERNAME` and a scoped Personal Access Token in `DOCKER_PASSWORD`).
+- **Multi-Platform Support:** Uses Docker Buildx to build and push images for both `linux/amd64` and `linux/arm64` architectures.
+- **Caching:** Accelerates builds with two cache layers — Maven dependencies (`~/.m2`) via `actions/cache` and Docker layers via Buildx GitHub Actions cache (`type=gha`).
+- **Metadata Handling:** Uses `docker/metadata-action` to generate consistent OCI labels and image tags (`latest` and `1.0`) dynamically.
 
 ## 4. Anti-Patterns Avoided
 - **No Hardcoded Secrets:** Database credentials and Docker Hub tokens are externalized in `.env` and GitHub Secrets rather than committed to source control.
