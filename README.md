@@ -1,24 +1,18 @@
 # Bank Account Manager
 
-A Java 21 Maven web application for a Software Dependability course project. It provides a small Javalin dashboard for viewing an account balance and average transaction amount, and for depositing or withdrawing funds. Account validation and transaction statistics use Apache Commons libraries.
+- Java 21 + Maven + Javalin 6 web dashboard for account balance management .
+- Input validation and transaction statistics implemented with Apache Commons.
 
-## Run
+## Run Locally (Maven)
+- Build and run: `mvn clean package && java -jar target/swd-web-app-1.0-SNAPSHOT.jar`
+- Access dashboard at `http://localhost:8080`.
 
-Run the application with Maven:
+## Run with Docker Compose
+- Copy environment template: `cp .env.example .env`
+- Start stack (`web` + `db`): `docker compose up -d --build`
+- Stop stack: `docker compose down`
 
-```sh
-mvn org.codehaus.mojo:exec-maven-plugin:3.3.0:java -Dexec.mainClass=com.swd.App
-```
-
-Open [http://localhost:8080](http://localhost:8080). The sample account is initialized with `owner@example.com` and a balance of 1000.
-
-## Test
-
-```sh
-mvn clean test
-```
-
-See [CICD.md](CICD.md) for the automated build and artifact workflow.
-
-## Containerization
-See [Docker.md](Docker.md) for container architecture, security hardening, and Docker Hub CI/CD details.
+## Test & Documentation
+- Run unit tests (JUnit 5): `mvn clean test`
+- CI/CD pipeline audit: [CICD.md](CICD.md)
+- Containerization & Docker Hub CD audit: [Docker.md](Docker.md)
