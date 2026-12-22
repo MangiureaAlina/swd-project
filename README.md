@@ -13,9 +13,8 @@
 - Stop stack: `docker compose down`
 
 ## Test & Documentation
-- Run unit tests (JUnit 5): `mvn clean test`
-- CI/CD pipeline audit: [CICD.md](CICD.md)
-- Containerization & Docker Hub CD audit: [Docker.md](Docker.md)
 
-## Testing
-Unit tests use JUnit 6.1.3 and Mockito 5.24.0 following the FIRST principles. See [testing.md](testing.md) for the full testing strategy and CI/CD integration details.
+* Run unit tests (JUnit 6.1.3 & Mockito 5.24.0): `mvn clean test`
+* CI/CD pipeline audit: [CICD.md](CICD.md)
+* Containerization & Docker Hub CD audit: [Docker.md](Docker.md)
+* Unit testing strategy (FIRST principles & Mockito): [testing.md](testing.md)
