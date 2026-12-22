@@ -3,22 +3,35 @@ package com.swd;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
+import java.util.List;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class AccountServiceTest {
-    @Test
-    void createsAccountWithValidEmailAndBalance() {
-        AccountService account = new AccountService("customer@example.com", 250);
+    private AccountService account;
 
-        assertEquals("customer@example.com", account.getOwnerEmail());
-        assertEquals(250, account.getBalance());
-        assertTrue(account.getTransactionHistory().isEmpty());
-        assertEquals(0.0, account.getAverageTransactionAmount());
+    @BeforeEach
+    void setUp() {
+        account = new AccountService("customer@example.com", 100);
     }
 
     @Test
-    void rejectsInvalidAndBlankEmail() {
+    void createsAccountWithValidEmailAndBalance() {
+        AccountService fresh = new AccountService("customer@example.com", 250);
+
+        assertEquals("customer@example.com", fresh.getOwnerEmail());
+        assertEquals(250, fresh.getBalance());
+        assertTrue(fresh.getTransactionHistory().isEmpty());
+        assertEquals(0.0, fresh.getAverageTransactionAmount());
+    }
+
+    @Test
+    void rejectsNullInvalidAndBlankEmail() {
+        assertThrows(IllegalArgumentException.class, () -> new AccountService(null, 0));
         assertThrows(IllegalArgumentException.class, () -> new AccountService("not-an-email", 0));
         assertThrows(IllegalArgumentException.class, () -> new AccountService("  ", 0));
     }
@@ -31,18 +44,39 @@ class AccountServiceTest {
 
     @Test
     void depositsAndWithdrawalsUpdateBalanceAndHistory() {
-        AccountService account = new AccountService("customer@example.com", 100);
-
         account.deposit(50);
         account.withdraw(30);
 
         assertEquals(120, account.getBalance());
-        assertEquals(java.util.List.of(50, -30), account.getTransactionHistory());
+        assertEquals(List.of(50, -30), account.getTransactionHistory());
+    }
+
+    @Test
+    void allowsWithdrawingExactBalanceToZero() {
+        account.withdraw(100);
+
+        assertEquals(0, account.getBalance());
+        assertEquals(List.of(-100), account.getTransactionHistory());
+    }
+
+    @Test
+    void throwsArithmeticExceptionOnDepositOverflow() {
+        AccountService maxAccount = new AccountService("customer@example.com", Integer.MAX_VALUE);
+
+        assertThrows(ArithmeticException.class, () -> maxAccount.deposit(1));
+        assertEquals(Integer.MAX_VALUE, maxAccount.getBalance());
+    }
+
+    @Test
+    void returnsUnmodifiableTransactionHistory() {
+        account.deposit(25);
+        List<Integer> history = account.getTransactionHistory();
+
+        assertThrows(UnsupportedOperationException.class, () -> history.add(999));
     }
 
     @Test
     void averagesAbsoluteTransactionAmounts() {
-        AccountService account = new AccountService("customer@example.com", 100);
         account.deposit(40);
         account.withdraw(10);
         account.withdraw(30);
@@ -52,14 +86,26 @@ class AccountServiceTest {
 
     @Test
     void rejectsNonPositiveTransactionsAndWithdrawalsWithInsufficientFunds() {
-        AccountService account = new AccountService("customer@example.com", 20);
+        AccountService lowBalance = new AccountService("customer@example.com", 20);
 
-        assertThrows(IllegalArgumentException.class, () -> account.deposit(0));
-        assertThrows(IllegalArgumentException.class, () -> account.deposit(-1));
-        assertThrows(IllegalArgumentException.class, () -> account.withdraw(0));
-        assertThrows(IllegalArgumentException.class, () -> account.withdraw(-1));
-        assertThrows(IllegalArgumentException.class, () -> account.withdraw(21));
-        assertEquals(20, account.getBalance());
-        assertTrue(account.getTransactionHistory().isEmpty());
+        assertThrows(IllegalArgumentException.class, () -> lowBalance.deposit(0));
+        assertThrows(IllegalArgumentException.class, () -> lowBalance.deposit(-1));
+        assertThrows(IllegalArgumentException.class, () -> lowBalance.withdraw(0));
+        assertThrows(IllegalArgumentException.class, () -> lowBalance.withdraw(-1));
+        assertThrows(IllegalArgumentException.class, () -> lowBalance.withdraw(21));
+        assertEquals(20, lowBalance.getBalance());
+        assertTrue(lowBalance.getTransactionHistory().isEmpty());
+    }
+
+    @Test
+    void mocksAccountServiceInteractionsWithMockito() {
+        AccountService mockAccount = mock(AccountService.class);
+        when(mockAccount.getBalance()).thenReturn(500);
+        when(mockAccount.getOwnerEmail()).thenReturn("mocked@example.com");
+
+        assertEquals(500, mockAccount.getBalance());
+        assertEquals("mocked@example.com", mockAccount.getOwnerEmail());
+        verify(mockAccount).getBalance();
+        verify(mockAccount).getOwnerEmail();
     }
 }
