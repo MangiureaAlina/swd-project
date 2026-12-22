@@ -16,3 +16,6 @@
 - Run unit tests (JUnit 5): `mvn clean test`
 - CI/CD pipeline audit: [CICD.md](CICD.md)
 - Containerization & Docker Hub CD audit: [Docker.md](Docker.md)
+
+## Testing
+-Unit tests use JUnit 6.1.3 and Mockito 5.24.0 following the FIRST principles. See [testing.md](testing.md) for the full testing strategy and CI/CD integration details.
