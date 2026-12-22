@@ -18,4 +18,4 @@
 - Containerization & Docker Hub CD audit: [Docker.md](Docker.md)
 
 ## Testing
--Unit tests use JUnit 6.1.3 and Mockito 5.24.0 following the FIRST principles. See [testing.md](testing.md) for the full testing strategy and CI/CD integration details.
+Unit tests use JUnit 6.1.3 and Mockito 5.24.0 following the FIRST principles. See [testing.md](testing.md) for the full testing strategy and CI/CD integration details.
