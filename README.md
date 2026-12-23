@@ -1,5 +1,8 @@
 # Bank Account Manager
 
+[![Code Coverage](https://codecov.io/gh/MangiureaAlina/swd-project/branch/main/graph/badge.svg?token=9H7QNWN8IN)](https://codecov.io/gh/MangiureaAlina/swd-project)
+[![Mutation Score](https://badge.pitest.org/api/v1/project/MangiureaAlina/swd-project.svg)](https://badge.pitest.org/api/v1/project/MangiureaAlina/swd-project)
+
 - Java 21 + Maven + Javalin 6 web dashboard for account balance management .
 - Input validation and transaction statistics implemented with Apache Commons.
 
@@ -18,3 +21,5 @@
 * CI/CD pipeline audit: [CICD.md](CICD.md)
 * Containerization & Docker Hub CD audit: [Docker.md](Docker.md)
 * Unit testing strategy (FIRST principles & Mockito): [testing.md](testing.md)
+* Code coverage report (JaCoCo): [coverage.md](coverage.md)
+* Mutation testing report (PITest): [mutation.md](mutation.md)

@@ -108,4 +108,11 @@ class AccountServiceTest {
         verify(mockAccount).getBalance();
         verify(mockAccount).getOwnerEmail();
     }
+
+    @Test
+    void constructorAllowsZeroInitialBalance() {
+        AccountService zeroBalanceAccount = new AccountService("customer@example.com", 0);
+        assertEquals(0, zeroBalanceAccount.getBalance());
+        assertEquals("customer@example.com", zeroBalanceAccount.getOwnerEmail());
+    }
 }
